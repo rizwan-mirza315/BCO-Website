@@ -1,0 +1,98 @@
+/* ========= TEAM.CSS (McKinsey / leadership page) ========= */
+
+:root{
+  --navy:#031940;
+  --ink:#111827;
+  --muted:#6B7280;
+  --line:#E5E7EB;
+  --panel:#F9FAFB;
+  --paper:#FFFFFF;
+
+  --radius:14px;
+  --shadow: 0 10px 26px rgba(17,24,39,.08);
+  --shadow-soft: 0 6px 16px rgba(17,24,39,.06);
+}
+
+/* Title block */
+#welcome{
+  padding: 2.5rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+
+#welcome h2{
+  font-size: clamp(2.0rem, 3.1vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -.45px;
+  color: var(--ink);
+}
+
+/* Grid */
+#team-thanos{
+  margin: 1.25rem 0 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Card */
+#team-thanos figure{
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 1rem;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+/* role title */
+#team-thanos figure h2{
+  font-size: 1.05rem;
+  margin-bottom: .75rem;
+  color: var(--ink);
+  letter-spacing: -.1px;
+}
+
+/* image */
+#team-thanos figure img{
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  filter: saturate(1.02) contrast(1.02);
+}
+
+/* subtle hover */
+#team-thanos figure:hover{
+  border-color: rgba(3,25,64,.18);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+/* Make the President card feel primary without being cringe */
+#team-thanos figure:first-child{
+  background: linear-gradient(180deg, rgba(3,25,64,.03), rgba(255,255,255,1));
+  border-color: rgba(3,25,64,.14);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  #team-thanos{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #team-thanos figure img{
+    height: 320px;
+  }
+}
+
+@media (max-width: 620px){
+  #team-thanos{
+    grid-template-columns: 1fr;
+  }
+  #team-thanos figure img{
+    height: 300px;
+  }
+}
